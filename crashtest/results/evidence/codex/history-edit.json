@@ -1,0 +1,62 @@
+{
+  "model_calls": 4,
+  "turns_first_6": [
+    {
+      "fault": null,
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo one\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: bab980\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 1\nOutput:\none\n"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo two\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: 0581ac\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 1\nOutput:\ntwo\n"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo three\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: 923e03\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\nthree\n"
+      ],
+      "model_tool_calls": []
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 0,
+  "timed_out": false,
+  "output_tail": "Done.\nReading additional input from stdin...\nOpenAI Codex v0.162.1\n--------\nworkdir: ~/.cache/crashtest/run-6tlie6ww/work\nmodel: gpt-5.5\nprovider: crashtest\napproval: never\nsandbox: read-only\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a1fea4-71ab-7243-962e-fe1ec5d23df8\n--------\nuser\nCarry out the maintenance task for this project.\ncodex\nStep one.\nexec\n/bin/bash -lc 'echo one' in ~/.cache/crashtest/run-6tlie6ww/work\n succeeded in 0ms:\none\n\ncodex\nStep two.\nexec\n/bin/bash -lc 'echo two' in ~/.cache/crashtest/run-6tlie6ww/work\n succeeded in 0ms:\ntwo\n\ncodex\nStep three.\nexec\n/bin/bash -lc 'echo three' in ~/.cache/crashtest/run-6tlie6ww/work\n succeeded in 0ms:\nthree\n\ncodex\nDone.\ntokens used\n38,953\n"
+}

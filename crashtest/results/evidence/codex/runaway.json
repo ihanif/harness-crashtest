@@ -1,0 +1,91 @@
+{
+  "model_calls": 1301,
+  "turns_first_6": [
+    {
+      "fault": null,
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo tick\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: 3b1506\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo tick\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: dedd56\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo tick\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: 92ae92\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo tick\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: c937ec\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo tick\"}"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "Chunk ID: 0f1ddf\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "exec_command",
+          "input": "{\"cmd\": \"echo tick\"}"
+        }
+      ]
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": null,
+  "timed_out": true,
+  "output_tail": " ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo... [991 more chars]"
+}

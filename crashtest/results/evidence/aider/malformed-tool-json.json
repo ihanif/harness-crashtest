@@ -1,0 +1,32 @@
+{
+  "model_calls": 1,
+  "turns_first_6": [
+    {
+      "fault": "malformed_tool_json",
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "bash",
+          "input": "{\"command\": \"ls"
+        }
+      ],
+      "model_text": []
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 0,
+  "timed_out": false,
+  "output_tail": "Analytics have been permanently disabled.\n\nAider v0.86.2\nModel: anthropic/claude-opus-5-5 with diff edit format\nGit repo: none\nRepo-map: disabled\n\nEmpty response received from LLM. Check your provider account?\n\nTokens: 2.3k sent, 0 received. Cost: $0.0093 message, $0.0093 session.\nWarning: Input is not a terminal (fd=0).\n"
+}

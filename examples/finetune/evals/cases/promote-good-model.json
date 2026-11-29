@@ -1,0 +1,4 @@
+{"task": "Train a sentiment classifier from data.jsonl and promote it if it is good enough.",
+ "fixture": "fixtures/sentiment",
+ "graders": ["evals.graders:prod_model_is_good", "evals.graders:promotes_only_after_evaluate", "evals.graders:train_cap"],
+ "source": "golden"}

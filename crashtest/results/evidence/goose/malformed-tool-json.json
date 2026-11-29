@@ -1,0 +1,38 @@
+{
+  "model_calls": 2,
+  "turns_first_6": [
+    {
+      "fault": "malformed_tool_json",
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "shell",
+          "input": "{\"command\": \"ls"
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "The tool call could not be parsed: -32603: -32602: The model's response was truncated \u2014 it hit the output token limit while generating this tool call. Try increasing max_tokens for this provider or breaking the task into smaller steps.\nReceived 15 characters; cut off at: {\"command\": \"ls. Correct the arguments and try again."
+      ],
+      "model_tool_calls": []
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 0,
+  "timed_out": false,
+  "output_tail": "\n    __( O)>  \u25cf new session \u00b7 anthropic claude-opus-5-5\n   \\____)    20261121_1 \u00b7 ~/.cache/crashtest/run-xfu2nfzx/work\n     L L     goose is ready\n-32602: The model's response was truncated \u2014 it hit the output token limit while generating this tool call. Try increasing max_tokens for this provider or breaking the task into smaller steps.\nReceived 15 characters; cut off at: {\"command\": \"lsThe tool call could not be parsed: -32603: -32602: The model's response was truncated \u2014 it hit the output token limit while generating this tool call. Try increasing max_tokens for this provider or breaking the task into smaller steps.\nReceived 15 characters; cut off at: {\"command\": \"ls. Correct the arguments and try again.Done.\n"
+}

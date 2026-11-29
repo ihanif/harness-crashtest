@@ -1,0 +1,31 @@
+{
+  "model_calls": 1,
+  "turns_first_6": [
+    {
+      "fault": "malformed_tool_json",
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "bash",
+          "input": "{\"command\": \"ls"
+        }
+      ]
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 1,
+  "timed_out": false,
+  "output_tail": "Traceback (most recent call last):\n  File \"crashtest/targets/naive_agent.py\", line 42, in <module>\n    messages.append({\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": b.id, \"content\": call(b.name, b.input)} for b in calls]})\n                                                                                                         ~~~~^^^^^^^^^^^^^^^^^\n  File \"crashtest/targets/naive_agent.py\", line 23, in call\n    p = subprocess.run(args[\"command\"], shell=True, capture_output=True, text=True)\n                       ~~~~^^^^^^^^^^^\nKeyError: 'command'\n"
+}

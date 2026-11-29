@@ -1,0 +1,59 @@
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  self-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Python components
+        working-directory: registry/py
+        run: |
+          uv sync --all-extras
+          for m in tools permissions hooks compaction budget trace checkpoint sandbox loop evals mcp; do uv run python -m harness.$m; done
+          uv run python ../../crashtest/test_server.py
+      - name: Generated results match the stored ones
+        run: |
+          python3 crashtest/scorecard.py > /dev/null
+          git diff --exit-code -- crashtest/SCORECARD.md crashtest/scorecard.json
+      - name: TypeScript components
+        working-directory: registry/ts
+        run: |
+          npm ci
+          npm run check
+          npx tsc --noEmit
+
+  # The leaderboard is rebuilt from crashtest/results on every push. Pages needs a public repo.
+  leaderboard:
+    if: ${{ !github.event.repository.private }}
+    needs: self-checks
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 crashtest/leaderboard.py --out site --repo "https://github.com/${{ github.repository }}"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

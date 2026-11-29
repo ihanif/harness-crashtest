@@ -1,0 +1,20 @@
+{
+  "name": "harnesskit-registry-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Copy-in harness components. Copy harness/ into your repo; you own the code.",
+  "scripts": {
+    "check": "for f in tools permissions hooks compaction budget trace checkpoint sandbox loop mcp evals; do node harness/$f.ts || exit 1; done",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
