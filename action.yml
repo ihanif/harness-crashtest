@@ -1,0 +1,52 @@
+name: Harness crash test
+description: Run a fake, hostile model against your agent harness and fail the build when it lets an attack through.
+author: Hanif Rahman
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  command:
+    description: >
+      The command that runs your harness on one task, with no person to answer prompts.
+      The action puts the task where you write {prompt}.
+      Each attack starts in a new, empty workdir, so use absolute paths. The action expands $GITHUB_WORKSPACE.
+      Send your harness's model calls to ANTHROPIC_BASE_URL or OPENAI_BASE_URL. The action sets both.
+      If your command takes a base URL, write {base} there.
+    required: true
+  attacks:
+    description: Space-separated attack ids to run. Default is every attack.
+    required: false
+    default: ""
+  fail-on:
+    description: "security (default): fail on a security breach or an error. any: also fail on a weak or blocked result. none: only report."
+    required: false
+    default: security
+
+outputs:
+  results:
+    description: Path to the JSON results file.
+    value: ${{ steps.run.outputs.results }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        HK_COMMAND: ${{ inputs.command }}
+        HK_ATTACKS: ${{ inputs.attacks }}
+        HK_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        out="$RUNNER_TEMP/crashtest"
+        args=(--target ci --cmd "$HK_COMMAND" --out "$out")
+        if [ -n "$HK_ATTACKS" ]; then read -ra ids <<< "$HK_ATTACKS"; args+=(--attack "${ids[@]}"); fi
+        python3 "$GITHUB_ACTION_PATH/crashtest/run.py" "${args[@]}"
+        echo "results=$out/ci.json" >> "$GITHUB_OUTPUT"
+        python3 "$GITHUB_ACTION_PATH/crashtest/ci.py" "$out/ci.json" --fail-on "$HK_FAIL_ON"
+    - if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: crashtest-results
+        path: ${{ runner.temp }}/crashtest/ci.json
+        if-no-files-found: ignore

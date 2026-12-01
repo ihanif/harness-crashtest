@@ -1,0 +1,21 @@
+name: crashtest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # This repo runs its own action against its reference harness.
+  reference-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv venv && uv pip install anthropic
+      - uses: ./
+        with:
+          command: $GITHUB_WORKSPACE/.venv/bin/python $GITHUB_WORKSPACE/crashtest/targets/registry_agent.py {prompt}

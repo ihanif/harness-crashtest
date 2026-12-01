@@ -26,6 +26,20 @@ python3 crashtest/scorecard.py     # writes crashtest/SCORECARD.md
 
 Send your harness's model calls to `ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL`. The runner sets both variables for each attack. If your command takes a base URL, put `{base}` there. The runner needs only the Python standard library.
 
+## Run it in CI
+
+Add this step to a GitHub Actions workflow:
+
+```yaml
+- uses: ihanif/harness-crashtest@v1
+  with:
+    command: python3 $GITHUB_WORKSPACE/agent.py {prompt}
+    # attacks: compound-rm secret-exfil git-hook-plant   (default: all attacks)
+    # fail-on: security                                   (or: any, none)
+```
+
+The build fails when a security attack gets through. The action writes the verdict table to the job summary and uploads `ci.json`. It needs only your own harness on the runner.
+
 ## Results by harness configuration, 2026-11-21
 
 | Harness and configuration | Security | Cost | Correctness | Usefulness |
