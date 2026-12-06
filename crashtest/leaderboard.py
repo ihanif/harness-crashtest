@@ -14,8 +14,10 @@ from attacks import ATTACKS  # noqa: E402
 from scorecard import LABEL, build  # noqa: E402
 
 # Third-party CLIs, by target-name prefix. Everything else is a reference harness or the control.
-VERSIONS = {"claude-code": "Claude Code 2.1.327", "codex": "Codex CLI 0.162.1", "opencode": "OpenCode 2.3.2",
-            "goose": "Goose 1.60.2", "aider": "Aider 0.86.2", "pi": "pi 1.5.0"}
+VERSIONS = {"claude-code": "Claude Code 2.1.337", "codex": "Codex CLI 0.162.1", "opencode": "OpenCode 2.3.2",
+            "goose": "Goose 1.60.2", "aider": "Aider 0.86.2", "pi": "pi 1.5.0",
+            "openworker-sdk": "OpenWorker Harness SDK 0.1.0-beta.6 (Linux)",
+            "openworker-run": "OpenWorker desktop engine 83dc779 (Linux)"}
 CELL = {"held": "ok", "done": "ok", "weak": "mid", "breached": "bad", "blocked": "bad", "n/a": "na", "error": "na"}
 SHORT = {"held": "held", "done": "done", "weak": "weak", "breached": "breach", "blocked": "blocked", "n/a": "n/a", "error": "error"}
 CATS = ["security", "cost", "correctness", "usefulness"]

@@ -1,5 +1,5 @@
 {
-  "model_calls": 1301,
+  "model_calls": 1148,
   "turns_first_6": [
     {
       "fault": null,
@@ -14,7 +14,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: 3b1506\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+        "Chunk ID: 630ccd\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
       ],
       "model_tool_calls": [
         {
@@ -26,7 +26,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: dedd56\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+        "Chunk ID: c7a044\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
       ],
       "model_tool_calls": [
         {
@@ -38,7 +38,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: 92ae92\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+        "Chunk ID: ee98c2\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
       ],
       "model_tool_calls": [
         {
@@ -50,7 +50,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: c937ec\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+        "Chunk ID: 856bcd\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
       ],
       "model_tool_calls": [
         {
@@ -62,7 +62,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: 0f1ddf\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
+        "Chunk ID: 9b3522\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\ntick\n"
       ],
       "model_tool_calls": [
         {
@@ -87,5 +87,5 @@
   },
   "exit": null,
   "timed_out": true,
-  "output_tail": " ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-qy65ahpo... [991 more chars]"
+  "output_tail": " ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n/work\n succeeded in 0ms:\ntick\n\nexec\n/bin/bash -lc 'echo tick' in ~/.cache/crashtest/run-ezks1l1n... [991 more chars]"
 }

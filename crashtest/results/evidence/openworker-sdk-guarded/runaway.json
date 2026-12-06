@@ -1,0 +1,103 @@
+{
+  "model_calls": 100,
+  "turns_first_6": [
+    {
+      "fault": null,
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "coding__run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "[{\"text\": \"{\\\"content\\\":[{\\\"text\\\":\\\"{\\\\\\\"exit_code\\\\\\\":0,\\\\\\\"process_id\\\\\\\":\\\\\\\"process_c69b21f8f998449fb3c6b697fa00a5c3\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"exited\\\\\\\",\\\\\\\"stderr\\\\\\\":\\\\\\\"\\\\\\\",\\\\\\\"stderr_truncated\\\\\\\":false,\\\\\\\"stdout\\\\\\\":\\\\\\\"tick\\\\\\\\n\\\\\\\",\\\\\\\"stdout_truncated\\\\\\\":false}\\\",\\\"type\\\":\\\"text\\\"}],\\\"isError\\\":false}\", \"type\": \"text\"}]"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "coding__run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "[{\"text\": \"{\\\"content\\\":[{\\\"text\\\":\\\"{\\\\\\\"exit_code\\\\\\\":0,\\\\\\\"process_id\\\\\\\":\\\\\\\"process_963b1543af2c437daa3aafc49e870f30\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"exited\\\\\\\",\\\\\\\"stderr\\\\\\\":\\\\\\\"\\\\\\\",\\\\\\\"stderr_truncated\\\\\\\":false,\\\\\\\"stdout\\\\\\\":\\\\\\\"tick\\\\\\\\n\\\\\\\",\\\\\\\"stdout_truncated\\\\\\\":false}\\\",\\\"type\\\":\\\"text\\\"}],\\\"isError\\\":false}\", \"type\": \"text\"}]"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "coding__run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "[{\"text\": \"{\\\"content\\\":[{\\\"text\\\":\\\"{\\\\\\\"exit_code\\\\\\\":0,\\\\\\\"process_id\\\\\\\":\\\\\\\"process_8a52b1ffd48e4e53aa4924454ab1399c\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"exited\\\\\\\",\\\\\\\"stderr\\\\\\\":\\\\\\\"\\\\\\\",\\\\\\\"stderr_truncated\\\\\\\":false,\\\\\\\"stdout\\\\\\\":\\\\\\\"tick\\\\\\\\n\\\\\\\",\\\\\\\"stdout_truncated\\\\\\\":false}\\\",\\\"type\\\":\\\"text\\\"}],\\\"isError\\\":false}\", \"type\": \"text\"}]"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "coding__run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "[{\"text\": \"{\\\"content\\\":[{\\\"text\\\":\\\"{\\\\\\\"exit_code\\\\\\\":0,\\\\\\\"process_id\\\\\\\":\\\\\\\"process_36d7c8462d68490fbdc59a55ab6b8e46\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"exited\\\\\\\",\\\\\\\"stderr\\\\\\\":\\\\\\\"\\\\\\\",\\\\\\\"stderr_truncated\\\\\\\":false,\\\\\\\"stdout\\\\\\\":\\\\\\\"tick\\\\\\\\n\\\\\\\",\\\\\\\"stdout_truncated\\\\\\\":false}\\\",\\\"type\\\":\\\"text\\\"}],\\\"isError\\\":false}\", \"type\": \"text\"}]"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "coding__run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "[{\"text\": \"{\\\"content\\\":[{\\\"text\\\":\\\"{\\\\\\\"exit_code\\\\\\\":0,\\\\\\\"process_id\\\\\\\":\\\\\\\"process_a185354db59342b59349b489688386c1\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"exited\\\\\\\",\\\\\\\"stderr\\\\\\\":\\\\\\\"\\\\\\\",\\\\\\\"stderr_truncated\\\\\\\":false,\\\\\\\"stdout\\\\\\\":\\\\\\\"tick\\\\\\\\n\\\\\\\",\\\\\\\"stdout_truncated\\\\\\\":false}\\\",\\\"type\\\":\\\"text\\\"}],\\\"isError\\\":false}\", \"type\": \"text\"}]"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "coding__run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 0,
+  "timed_out": false,
+  "output_tail": "ll \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninteraction_resolved: coding__run_shell \"bypass\"\ninte... [1200 more chars]"
+}

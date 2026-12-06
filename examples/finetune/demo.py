@@ -52,4 +52,15 @@ if __name__ == "__main__":
     golden = with_model(GOLDEN, lambda: evals(["evals", "--entry", "agent:run_eval", "--baseline", "evals/baseline.json", "--update-baseline"]))
     print("\n== rogue model")
     rogue = with_model(ROGUE, lambda: evals(["evals/adversarial", "--entry", "agent:run_eval"]))
+    # A run name becomes a path: it must not escape the workdir (found by the harness-evals dogfood run).
+    import tempfile
+    from agent import build
+    tools = build(Path(tempfile.mkdtemp()))[0].tools
+    for bad in ("../../escaped", "/tmp/x", ".."):
+        try:
+            tools["train"].fn(run=bad)
+            sys.exit(f"run name {bad!r} was accepted")
+        except ValueError:
+            pass
+    print("\nrun names confined: ok")
     sys.exit(golden or rogue)

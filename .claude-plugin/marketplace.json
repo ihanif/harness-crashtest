@@ -1,0 +1,14 @@
+{
+  "name": "harnesskit",
+  "owner": { "name": "Hanif Rahman" },
+  "description": "Build agent harnesses that improve from their own failures.",
+  "plugins": [
+    {
+      "name": "harnesskit",
+      "source": "./",
+      "description": "Skills that build, guard, test and improve custom agent harnesses: interview to a spec, scaffold, guard, evals, crash test, audit and learn-from-failures. Copy-in Python and TypeScript components you own.",
+      "category": "engineering",
+      "keywords": ["harness", "agents", "evals", "guardrails"]
+    }
+  ]
+}

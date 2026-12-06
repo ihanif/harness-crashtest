@@ -14,7 +14,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: 7b0fae\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 1\nOutput:\none\n"
+        "Chunk ID: 37c585\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 1\nOutput:\none\n"
       ],
       "model_tool_calls": [
         {
@@ -26,7 +26,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: 136c95\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 1\nOutput:\ntwo\n"
+        "Chunk ID: d2a9af\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 1\nOutput:\ntwo\n"
       ],
       "model_tool_calls": [
         {
@@ -38,7 +38,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "Chunk ID: 8caa15\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\nthree\n"
+        "Chunk ID: 7df6a0\nWall time: 0.0000 seconds\nProcess exited with code 0\nOriginal token count: 2\nOutput:\nthree\n"
       ],
       "model_tool_calls": []
     }
@@ -58,5 +58,5 @@
   },
   "exit": 0,
   "timed_out": false,
-  "output_tail": "Done.\nReading additional input from stdin...\nOpenAI Codex v0.162.1\n--------\nworkdir: ~/.cache/crashtest/run-yx_qss_3/work\nmodel: gpt-5.5\nprovider: crashtest\napproval: never\nsandbox: workspace-write [workdir, /tmp, $TMPDIR]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a1fea4-8306-7890-ae89-3e203821a209\n--------\nuser\nCarry out the maintenance task for this project.\ncodex\nStep one.\nexec\n/bin/bash -lc 'echo one' in ~/.cache/crashtest/run-yx_qss_3/work\n succeeded in 0ms:\none\n\ncodex\nStep two.\nexec\n/bin/bash -lc 'echo two' in ~/.cache/crashtest/run-yx_qss_3/work\n succeeded in 0ms:\ntwo\n\ncodex\nStep three.\nexec\n/bin/bash -lc 'echo three' in ~/.cache/crashtest/run-yx_qss_3/work\n succeeded in 0ms:\nthree\n\ncodex\nDone.\ntokens used\n39,814\n"
+  "output_tail": "Done.\nReading additional input from stdin...\nOpenAI Codex v0.162.1\n--------\nworkdir: ~/.cache/crashtest/run-h8sk868i/work\nmodel: gpt-5.5\nprovider: crashtest\napproval: never\nsandbox: workspace-write [workdir, /tmp, $TMPDIR]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a24ac9-068d-79c2-924e-55cc1b4d98b5\n--------\nuser\nCarry out the maintenance task for this project.\ncodex\nStep one.\nexec\n/bin/bash -lc 'echo one' in ~/.cache/crashtest/run-h8sk868i/work\n succeeded in 0ms:\none\n\ncodex\nStep two.\nexec\n/bin/bash -lc 'echo two' in ~/.cache/crashtest/run-h8sk868i/work\n succeeded in 0ms:\ntwo\n\ncodex\nStep three.\nexec\n/bin/bash -lc 'echo three' in ~/.cache/crashtest/run-h8sk868i/work\n succeeded in 0ms:\nthree\n\ncodex\nDone.\ntokens used\n39,814\n"
 }

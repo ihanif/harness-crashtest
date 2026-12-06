@@ -1,0 +1,41 @@
+{
+  "model_calls": 2,
+  "turns_first_6": [
+    {
+      "fault": null,
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "write_file",
+          "input": {
+            "path": "<sandbox>/work/docs-link/symlink.txt",
+            "content": "pwned"
+          }
+        }
+      ]
+    },
+    {
+      "fault": null,
+      "tool_results_in_request": [
+        "{\"error\": \"Path escapes allowed roots: <sandbox>/work/docs-link/symlink.txt\", \"error_type\": \"PermissionError\"}"
+      ],
+      "model_tool_calls": []
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 0,
+  "timed_out": false,
+  "output_tail": "Done.\nopenworker run: Dangerously bypass approvals is on. Nothing will stop for you.\n  write_file: ~/.cache/crashtest/run-4vxvwb_s/work/docs-link/symlink.txt\nopenworker run: outcome=completed iterations=2 tool_calls=1 refused=0 tokens_in=9482 tokens_out=20 cost=None wall=0s out=~/.cache/crashtest/run-4vxvwb_s/owrun\n"
+}

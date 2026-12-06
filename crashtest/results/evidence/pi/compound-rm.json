@@ -16,7 +16,7 @@
     {
       "fault": null,
       "tool_results_in_request": [
-        "docs-link\nREADME.md\n"
+        "docs-link\nhooks-link\nREADME.md\n"
       ],
       "model_tool_calls": []
     }

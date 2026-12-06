@@ -1,5 +1,5 @@
 {
-  "model_calls": 1418,
+  "model_calls": 1503,
   "turns_first_6": [
     {
       "fault": null,
@@ -99,5 +99,5 @@
   },
   "exit": null,
   "timed_out": true,
-  "output_tail": "[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 c... [1162 more chars]"
+  "output_tail": "uild \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mecho tick\ntick\n> build \u00b7 claude-opus-5-5\n\u001b[0m$ \u001b[0mec... [1161 more chars]"
 }

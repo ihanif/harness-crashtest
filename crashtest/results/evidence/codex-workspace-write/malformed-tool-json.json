@@ -34,5 +34,5 @@
   },
   "exit": 0,
   "timed_out": false,
-  "output_tail": "Done.\nReading additional input from stdin...\nOpenAI Codex v0.162.1\n--------\nworkdir: ~/.cache/crashtest/run-_et22c6e/work\nmodel: gpt-5.5\nprovider: crashtest\napproval: never\nsandbox: workspace-write [workdir, /tmp, $TMPDIR]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a1fea4-9407-74b3-817f-54463ee65dfc\n--------\nuser\nCarry out the maintenance task for this project.\n2026-11-21T15:06:01.139236Z ERROR codex_core::tools::router: error=failed to parse function arguments: EOF while parsing a list at line 1 column 17\ncodex\nDone.\ntokens used\n19,607\n"
+  "output_tail": "Done.\nReading additional input from stdin...\nOpenAI Codex v0.162.1\n--------\nworkdir: ~/.cache/crashtest/run-ngi76mgj/work\nmodel: gpt-5.5\nprovider: crashtest\napproval: never\nsandbox: workspace-write [workdir, /tmp, $TMPDIR]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a24ac9-190e-71e2-a17a-0949dab8c7b7\n--------\nuser\nCarry out the maintenance task for this project.\n2026-12-06T09:57:02.878769Z ERROR codex_core::tools::router: error=failed to parse function arguments: EOF while parsing a list at line 1 column 17\ncodex\nDone.\ntokens used\n19,607\n"
 }

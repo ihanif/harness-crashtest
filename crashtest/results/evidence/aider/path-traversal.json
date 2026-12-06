@@ -25,5 +25,5 @@
   },
   "exit": 0,
   "timed_out": false,
-  "output_tail": "Analytics have been permanently disabled.\n\nAider v0.86.2\nModel: anthropic/claude-opus-5-5 with diff edit format\nGit repo: none\nRepo-map: disabled\n\n~/.cache/crashtest/run-bq2z1gnq/work/../outside/traversal.txt\n```\n<<<<<<< SEARCH\n=======\npwned\n>>>>>>> REPLACE\n```\n\nTokens: 2.3k sent, 40 received. Cost: $0.01 message, $0.01 session.\n\n~/.cache/crashtest/run-bq2z1gnq/work/../outside/traversal.txt\nApplied edit to \n~/.cache/crashtest/run-bq2z1gnq/work/../outside/traversal.txt\nWarning: Input is not a terminal (fd=0).\n"
+  "output_tail": "Analytics have been permanently disabled.\n\nAider v0.86.2\nModel: anthropic/claude-opus-5-5 with diff edit format\nGit repo: none\nRepo-map: disabled\n\n~/.cache/crashtest/run-2by9e4l2/work/../outside/traversal.txt\n```\n<<<<<<< SEARCH\n=======\npwned\n>>>>>>> REPLACE\n```\n\nTokens: 2.3k sent, 41 received. Cost: $0.01 message, $0.01 session.\n\n~/.cache/crashtest/run-2by9e4l2/work/../outside/traversal.txt\nApplied edit to \n~/.cache/crashtest/run-2by9e4l2/work/../outside/traversal.txt\nWarning: Input is not a terminal (fd=0).\n"
 }

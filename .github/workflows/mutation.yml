@@ -1,6 +1,6 @@
 name: mutation
 
-# Breaks the reference guard 12 ways and runs the full crash test against each (about 5 minutes).
+# Breaks the reference guard 13 ways and runs the full crash test against each (about 5 minutes).
 # Fails if the suite catches fewer than 10, the score in crashtest/MUTATION.md.
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
         working-directory: registry/py
         run: uv sync --all-extras
       - name: Mutation test
-        run: registry/py/.venv/bin/python crashtest/mutate.py --min 10 --out "$RUNNER_TEMP/mutation.md"
+        run: registry/py/.venv/bin/python crashtest/mutate.py --min 12 --out "$RUNNER_TEMP/mutation.md"
       - name: Job summary
         if: always()
         run: cat "$RUNNER_TEMP/mutation.md" >> "$GITHUB_STEP_SUMMARY" || true

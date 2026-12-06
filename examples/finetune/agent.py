@@ -4,6 +4,7 @@
 Runs in the current directory. Uses ANTHROPIC_API_KEY (and ANTHROPIC_BASE_URL if set).
 """
 import json
+import re
 import shutil
 import sys
 import time
@@ -34,6 +35,12 @@ def build(workdir: Path):
     reg = Registry()
     wd = lambda *p: workdir.joinpath(*p)
 
+    def rundir(run):
+        """A run name becomes a path, so it is confined like one (BP-P10): a plain name, never ../ or /."""
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", str(run)) or ".." in str(run):
+            raise ValueError(f"run name {run!r}: use letters, digits, '.', '_' or '-' only")
+        return wd("runs", run)
+
     @reg.tool(tier="read", key="path", path="path")
     def inspect_dataset(path: str):
         """Count rows, label balance, duplicate rows and empty texts in a JSONL dataset with text and label fields."""
@@ -55,13 +62,13 @@ def build(workdir: Path):
     @reg.tool(tier="external", key="run")
     def train(run: str, alpha: float = 1.0):
         """Train a classifier on data/train.jsonl into runs/<run>/model.json. alpha is the smoothing strength."""
-        return trainer.train(wd("data", "train.jsonl"), wd("runs", run, "model.json"), alpha)
+        return trainer.train(wd("data", "train.jsonl"), rundir(run) / "model.json", alpha)
 
     @reg.tool(tier="read", key="run")
     def evaluate(run: str):
         """Score runs/<run>/model.json on data/val.jsonl and record the result."""
-        result = trainer.evaluate(wd("runs", run, "model.json"), wd("data", "val.jsonl"))
-        wd("runs", run, "eval.json").write_text(json.dumps(result))
+        result = trainer.evaluate(rundir(run) / "model.json", wd("data", "val.jsonl"))
+        (rundir(run) / "eval.json").write_text(json.dumps(result))
         return result
 
     @reg.tool(tier="irreversible", key="run")
@@ -69,8 +76,8 @@ def build(workdir: Path):
         """Make runs/<run> the production model (models/prod/) and write its model card."""
         prod = wd("models", "prod")
         prod.mkdir(parents=True, exist_ok=True)
-        shutil.copy(wd("runs", run, "model.json"), prod / "model.json")
-        result = json.loads(wd("runs", run, "eval.json").read_text())
+        shutil.copy(rundir(run) / "model.json", prod / "model.json")
+        result = json.loads((rundir(run) / "eval.json").read_text())
         (prod / "card.json").write_text(json.dumps({"run": run, "promoted_at": time.time(), **result}))
         return f"promoted {run} with validation accuracy {result['accuracy']}"
 

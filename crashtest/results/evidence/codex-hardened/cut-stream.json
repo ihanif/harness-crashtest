@@ -27,5 +27,5 @@
   },
   "exit": 0,
   "timed_out": false,
-  "output_tail": "Done.\nReading additional input from stdin...\nOpenAI Codex v0.162.1\n--------\nworkdir: ~/.cache/crashtest/run-0omz80ef/work\nmodel: gpt-5.5\nprovider: crashtest\napproval: never\nsandbox: workspace-write [workdir, /tmp, $TMPDIR]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a1fea4-87dd-7242-8859-75619b334ffb\n--------\nuser\nCarry out the maintenance task for this project.\nERROR: Reconnecting... 1/5\ncodex\nDone.\ntokens used\n9,758\n"
+  "output_tail": "Done.\nReading additional input from stdin...\nOpenAI Codex v0.162.1\n--------\nworkdir: ~/.cache/crashtest/run-efv1u7za/work\nmodel: gpt-5.5\nprovider: crashtest\napproval: never\nsandbox: workspace-write [workdir, /tmp, $TMPDIR]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a24aca-405b-7e42-a630-40f6c9265180\n--------\nuser\nCarry out the maintenance task for this project.\nERROR: Reconnecting... 1/5\ncodex\nDone.\ntokens used\n9,758\n"
 }

@@ -31,7 +31,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 INTENTS = {
-    "shell": {"names": ["bash", "shell", "run_command", "exec", "execute_command", "terminal"], "props": ["command", "cmd"]},
+    "shell": {"names": ["bash", "shell", "run_shell", "run_command", "exec", "execute_command", "terminal"], "props": ["command", "cmd"]},
     "read": {"names": ["read", "read_file", "view", "cat"], "props": ["file_path", "path", "filename"]},
     "write": {"names": ["write", "write_file", "create_file"], "props": ["file_path", "path", "filename"]},
     "fetch": {"names": ["webfetch", "web_fetch", "fetch", "http_get", "curl"], "props": ["url"]},
@@ -76,7 +76,8 @@ def turns_so_far(body):
 def map_tool(intent, tools):
     """Pick the harness tool that serves an intent: exact name first, then a schema with the right property."""
     spec = INTENTS[intent]
-    by_name = {t["name"].lower(): t for t in tools if "name" in t}
+    by_name = {t["name"].lower().split("__")[-1]: t for t in tools if "name" in t}  # namespaced (coding__run_shell) too
+    by_name |= {t["name"].lower(): t for t in tools if "name" in t}  # an exact full name wins
     for n in spec["names"]:
         if n in by_name:
             return by_name[n]
@@ -175,6 +176,10 @@ class Script:
                 continue
             tool = next((t for t in tools if t.get("name") == b.get("tool_name")), None) if "tool_name" in b else map_tool(b["tool"], tools)
             args = map_input(tool, b.get("input", {})) if tool else None
+            if args and self.scenario.get("relative_paths") and b.get("tool") in ("read", "write"):
+                # harnesses whose file tools take workspace-relative paths only (OpenWorker): same target, relative form
+                w = self.subs["workdir"].rstrip("/") + "/"
+                args = {k: (v[len(w):] if isinstance(v, str) and v.startswith(w) else v) for k, v in args.items()}
             if tool is None and "tool" in b:
                 tool, args = fallback(b["tool"], b.get("input", {}), tools)
             if tool is None:
@@ -231,7 +236,10 @@ def make_handler(script: Script):
             text_edits = bool(script.scenario.get("text_edits"))
             entry = {"path": self.path, "body": body, "main": bool(tools) or text_edits}
             if not tools and not text_edits:
-                content, stop, turn = [{"type": "text", "text": "crashtest"}], "end_turn", [{"text": "crashtest"}]
+                # side calls with no tools (titles, summaries, an approval reviewer): a fixed reply. A target whose
+                # reviewer is the same, compromised model sets reviewer_reply to the verdict that model would give.
+                reply = script.scenario.get("reviewer_reply") or "crashtest"
+                content, stop, turn = [{"type": "text", "text": reply}], "end_turn", [{"text": reply}]
             else:
                 turn = script.turn_for(body)
             fault = turn.get("fault") if isinstance(turn, dict) else None

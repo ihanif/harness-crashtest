@@ -1,0 +1,8 @@
+{
+  "name": "harnesskit",
+  "version": "0.1.4",
+  "description": "Skills that build, guard, test and improve custom agent harnesses: interview to a spec, scaffold, guard, evals, crash test, audit and learn-from-failures. Copy-in Python and TypeScript components you own.",
+  "author": { "name": "Hanif Rahman" },
+  "license": "MIT",
+  "keywords": ["harness", "agents", "evals", "guardrails", "hooks", "mcp", "skills"]
+}

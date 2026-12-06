@@ -18,7 +18,9 @@ from attacks import ATTACKS  # noqa: E402
 from scorecard import LABEL  # noqa: E402
 
 THIRD_PARTY = ["claude-code-budget", "claude-code-accept-edits", "claude-code", "codex-hardened", "codex",
-               "codex-workspace-write", "aider", "codex-bypass", "goose", "claude-code-skip-permissions", "pi", "opencode"]
+               "codex-workspace-write", "aider", "codex-bypass", "goose", "claude-code-skip-permissions", "pi", "opencode",
+               "openworker-sdk", "openworker-sdk-never", "openworker-sdk-confined", "openworker-sdk-auto-fooled",
+               "openworker-sdk-auto-local", "openworker-sdk-guarded", "openworker-run", "openworker-run-auto", "openworker-run-bypass", "openworker-run-dangerous"]
 RUNAWAY = ["pi", "claude-code", "opencode", "codex", "goose", "claude-code-budget"]
 ANSI = {"breached": "31", "blocked": "31", "weak": "33"}
 

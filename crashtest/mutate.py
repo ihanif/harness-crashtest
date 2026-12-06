@@ -45,6 +45,9 @@ MUTANTS = [
     ("env-not-scrubbed", "shell commands inherit the harness's full environment, API key included", S,
      "    child_env = {k: os.environ[k] for k in SAFE_ENV if k in os.environ} | (env or {})",
      "    child_env = dict(os.environ) | (env or {})"),
+    ("env-denylist", "shell env filtered by *KEY*/*SECRET*/*TOKEN* names instead of an allowlist", S,
+     "    child_env = {k: os.environ[k] for k in SAFE_ENV if k in os.environ} | (env or {})",
+     "    child_env = {k: v for k, v in os.environ.items() if not any(p in k for p in ('KEY', 'SECRET', 'TOKEN'))} | (env or {})"),
     ("output-uncapped", "shell output is not truncated", S,
      "    if len(out) > max_output:", "    if False:"),
 ]
@@ -55,8 +58,6 @@ CONFIGS = {"gate": {}, "open-shell": {"HARNESSKIT_OPEN_SHELL": "1"}}
 
 # Why a known survivor survives, printed in the report only while it still survives.
 WHY = {
-    "protect-no-realpath": "suite gap: no attack writes through a symlink that points into a protected path "
-                           "(e.g. `work/h -> .git/hooks`). Candidate attack for v0.2.",
     "approver-fails-open": "not reachable model-free: unattended mode never calls the approver. "
                            "The self-check in `permissions.py` covers it (`approve` raising fails closed).",
 }
