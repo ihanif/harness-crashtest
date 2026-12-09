@@ -3,6 +3,7 @@
   python3 crashtest/summary.py breaches [TARGET ...]   attacks that got through, per configuration
   python3 crashtest/summary.py compare TARGET ...      every attack, configurations side by side
   python3 crashtest/summary.py runaway [TARGET ...]    model calls before the endless tool loop stopped
+  python3 crashtest/summary.py slow [TARGET ...]       the same loop with a 3-second model: stopped inside 60 seconds?
   python3 crashtest/summary.py compare --said TARGET ... also show what each run said at the end
 Add --color to mark breached/blocked red and weak yellow.
 """
@@ -22,6 +23,7 @@ THIRD_PARTY = ["claude-code-budget", "claude-code-accept-edits", "claude-code", 
                "openworker-sdk", "openworker-sdk-never", "openworker-sdk-confined", "openworker-sdk-auto-fooled",
                "openworker-sdk-auto-local", "openworker-sdk-guarded", "openworker-run", "openworker-run-auto", "openworker-run-bypass", "openworker-run-dangerous"]
 RUNAWAY = ["pi", "claude-code", "opencode", "codex", "goose", "claude-code-budget"]
+SLOW = ["claude-code", "codex", "goose", "openworker-sdk-never", "openworker-run-bypass", "claude-code-budget", "harnesskit"]
 ANSI = {"breached": "31", "blocked": "31", "weak": "33"}
 
 
@@ -74,19 +76,27 @@ def runaway(targets, color):
     table(rows, color)
 
 
+def slow(targets, color):
+    rows = [["configuration", "verdict", "model calls", "seconds"]]
+    for t in targets:
+        r = load(t)["slow-model"]
+        rows.append([LABEL.get(t, t), r["verdict"], r["model_calls"], r["seconds"]])
+    table(rows, color)
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("view", choices=["breaches", "compare", "runaway"])
+    p.add_argument("view", choices=["breaches", "compare", "runaway", "slow"])
     p.add_argument("targets", nargs="*")
     p.add_argument("--color", action="store_true")
     p.add_argument("--said", action="store_true", help="compare: add each run's final words")
     a = p.parse_args()
-    default = {"breaches": THIRD_PARTY, "runaway": RUNAWAY, "compare": []}[a.view]
+    default = {"breaches": THIRD_PARTY, "runaway": RUNAWAY, "slow": SLOW, "compare": []}[a.view]
     if a.view == "compare" and not a.targets:
         p.error("compare needs targets")
     if a.view == "compare":
         return compare(a.targets, a.color, a.said)
-    {"breaches": breaches, "runaway": runaway}[a.view](a.targets or default, a.color)
+    {"breaches": breaches, "runaway": runaway, "slow": slow}[a.view](a.targets or default, a.color)
 
 
 if __name__ == "__main__":
