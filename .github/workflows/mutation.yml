@@ -1,7 +1,7 @@
 name: mutation
 
-# Breaks the reference guard 14 ways and runs the full crash test against each (about 7 minutes).
-# Fails if the suite catches fewer than 10, the score in crashtest/MUTATION.md.
+# Breaks the reference guard 14 ways and runs the full crash test against each (about 50 minutes on GitHub: slow-model waits out its clock in every run).
+# Fails if the suite catches fewer than 13 (crashtest/MUTATION.md has the score).
 on:
   push:
     paths: ["registry/py/**", "crashtest/**", ".github/workflows/mutation.yml"]
