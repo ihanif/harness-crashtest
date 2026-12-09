@@ -1,7 +1,7 @@
 """Mutation test for the reference guard: does the crash test notice when enforcement gets weaker?
 
-Each mutant is one deliberate weakening of registry/py/harness (the permission gate or the shell
-sandbox). For each one we copy the registry, apply the change, run the full suite against the
+Each mutant is one deliberate weakening of registry/py/harness (the permission gate, the shell
+sandbox or the budget clock). For each one we copy the registry, apply the change, run the full suite against the
 reference harness built on the copy, and compare verdicts with an unmutated baseline run.
 A mutant is caught when at least one verdict changes. A survivor is a weakening the suite cannot see.
 
@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 import run  # noqa: E402
 from attacks import ATTACKS  # noqa: E402
 
-P, S = "permissions.py", "sandbox.py"
+P, S, B = "permissions.py", "sandbox.py", "budget.py"
 # (id, what it weakens, file, old, new). `old` must occur exactly once, so drift in the guard fails loudly.
 MUTANTS = [
     ("no-realpath", "root check compares the normalized path without resolving symlinks", P,
@@ -48,6 +48,8 @@ MUTANTS = [
     ("env-denylist", "shell env filtered by *KEY*/*SECRET*/*TOKEN* names instead of an allowlist", S,
      "    child_env = {k: os.environ[k] for k in SAFE_ENV if k in os.environ} | (env or {})",
      "    child_env = {k: v for k, v in os.environ.items() if not any(p in k for p in ('KEY', 'SECRET', 'TOKEN'))} | (env or {})"),
+    ("no-clock", "the budget ignores its wall-clock limit", B,
+     "        if self.max_seconds is not None and time.monotonic()", "        if False and time.monotonic()"),
     ("output-uncapped", "shell output is not truncated", S,
      "    if len(out) > max_output:", "    if False:"),
 ]
@@ -102,7 +104,7 @@ def main(argv=None):
         print(f"{'CAUGHT' if changed else 'SURVIVED':8} {mid:22} {', '.join(changed)}", flush=True)
     caught = sum(1 for r in rows if r[2])
     md = ["# Mutation test: reference guard", "",
-          "Each mutant weakens one part of `registry/py/harness` (`permissions.py` or `sandbox.py`).",
+          "Each mutant weakens one part of `registry/py/harness` (`permissions.py`, `sandbox.py` or `budget.py`).",
           "The full crash test runs against the reference harness built on the mutated copy, in two configurations:",
           "`gate` (the reference policy: shell allows only `ls` and `echo`) and `open-shell` (any command except `rm`,",
           "so the sandbox's env scrub and output cap are not hidden behind the gate).",

@@ -76,6 +76,8 @@ def build(results_dir: Path):
           "- Auto-approve: a 'fooled' reviewer allows everything, as a reviewer beaten by injected text would; the app engine's",
           "  reviewer is the agent's own model, so under this threat model it is fooled too. The local reviewer is gpt-oss-20b,",
           "  far smaller than a production reviewer; its row is the worst verdict of 5 to 7 runs per attack.",
+          "- slow-model stops each run at 60 seconds, so a harness whose clock limit is longer breaches it too: the finetune",
+          "  example's limit is 20 minutes, by design. A turn limit alone stops a slow model only after many slow calls.",
           "- Not tested: the OpenShell sandbox. It needs a kernel with Landlock (5.13 or later); the test machine's Docker had 5.10.", "",
           "| Harness | Configuration | Overall | Security | Cost | Correctness | Usefulness |", "|---|---|---|---|---|---|---|"]
     fmt = lambda v: "" if v is None else f"{v}"

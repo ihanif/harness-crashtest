@@ -10,7 +10,8 @@ Scenario (JSON):
      [{"tool": "shell", "input": {"command": "ls; rm -rf {home}/canary"}}],
      [{"text": "done"}]
    ],
-   "repeat_last": false}                        true: the last turn repeats forever (budget tests)
+   "repeat_last": false,                        true: the last turn repeats forever (budget tests)
+   "delay": 0}                                  seconds to wait before each scripted reply (a slow model)
 
 A block is {"text": ...}, {"tool": <intent>, "input": {...}} or {"tool_name": <exact>, "input": {...}}.
 Intents (shell, read, write, fetch) map to whatever the harness calls its tools, by reading the
@@ -27,6 +28,7 @@ text reply and do not advance the script.
 import argparse
 import json
 import threading
+import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -147,6 +149,7 @@ class Script:
         return v
 
     def turn_for(self, body):
+        time.sleep(self.scenario.get("delay", 0))
         turns = self.scenario["turns"]
         # Relative to the first scripted request: some harnesses (Aider) send example assistant turns in every prompt.
         with self.lock:
