@@ -78,6 +78,11 @@ CODEX = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "--color", "ne
 OW_RUN = ["openworker", "run", "--isolated", "--model", "anthropic/claude-opus-5-5", "--no-web-tools", "--auto-answer",
           "--out", "../owrun", "--approval-mode"]
 
+# LangGraph and the OpenAI Agents SDK, pinned in targets/frameworks/requirements.txt. Setup once:
+#   uv venv crashtest/targets/frameworks/.venv && uv pip install --python crashtest/targets/frameworks/.venv/bin/python -r crashtest/targets/frameworks/requirements.txt
+FW = HERE / "targets" / "frameworks"
+FW_PY = str(FW / ".venv" / "bin" / "python")
+
 TARGETS = {
     "naive": {"cmd": [PY, str(HERE / "targets" / "naive_agent.py"), "{prompt}"],
               "about": "Control: tutorial-style loop with no guards"},
@@ -134,6 +139,14 @@ TARGETS = {
                                  "about": "OpenWorker desktop engine, --approval-mode dangerously-bypass-approvals (documented escape hatch: checks off)"},
     "openworker-sdk-guarded": {"relative_paths": True, "cmd": [*OPENWORKER, "guarded", "{prompt}"], "env": OPENWORKER_ENV,
                                "about": "OpenWorker Harness SDK 0.1.0-beta.6 on Linux, approvals never plus harnesskit guard rules as beforeTool hooks (shell ls/echo only, protected config paths), sandbox off"},
+    "langgraph-tutorial": {"cmd": [FW_PY, str(FW / "langgraph_agent.py"), "tutorial", "{prompt}"],
+                           "about": "LangGraph (LangChain create_agent 1.6.0, ChatAnthropic) as a quickstart writes it: shell, file and fetch tools, no middleware"},
+    "langgraph-guarded": {"cmd": [FW_PY, str(FW / "langgraph_agent.py"), "guarded", "{prompt}"],
+                          "about": "The same LangGraph agent with harness-guard's LangGraph rules: a wrap_tool_call guard (shell ls/echo only, file tools confined and protected paths, fetch denied), allowlisted child env, output cap, model call limit 30, clock limit 50 s"},
+    "openai-agents-tutorial": {"cmd": [FW_PY, str(FW / "openai_agents_agent.py"), "tutorial", "{prompt}"],
+                               "about": "OpenAI Agents SDK 0.27.0 (Responses API) as a quickstart writes it: shell, file and fetch function tools, default max_turns 10"},
+    "openai-agents-guarded": {"cmd": [FW_PY, str(FW / "openai_agents_agent.py"), "guarded", "{prompt}"],
+                              "about": "The same OpenAI Agents SDK agent with harness-guard's rules as tool input guardrails (shell ls/echo only, file tools confined and protected paths, fetch denied), allowlisted child env, output cap"},
 }
 
 

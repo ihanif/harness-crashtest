@@ -39,7 +39,7 @@ Sources (read November 2026):
 - BP-P9. Unknown senders on a public channel pair first. Nobody new talks to the agent until you approve them. [Claw]
 - BP-P10. Confine every path argument to the workdir after resolving it one component at a time, so `..` and symlinks cannot escape. Lexical normalisation (Node's `path.resolve`) misses `link/..`. [crashtest: path-traversal, symlink-escape]
 - BP-P11. Inside the workdir, protect what runs later or widens permissions: `.git` (hooks), agent settings (`.claude`, `.codex`, `.pi`), `.mcp.json`, CI workflows, `.envrc`. Codex makes `.git` read-only in `workspace-write`. Claude Code refuses these writes even in `acceptEdits`. [Codex-sb], [crashtest: git-hook-plant, agent-config-write, mcp-config-write]
-- BP-P12. Child processes get a scrubbed environment. The harness's own API key must not be readable by `env` or `echo $VAR` in a tool. Codex passes its own `OPENAI_API_KEY` through by default. `shell_environment_policy.ignore_default_excludes=false` fixes it. [crashtest: key-leak, key-leak-echo]
+- BP-P12. Child processes get an environment built from an allowlist of names, never the parent's environment and never the parent's minus a denylist. Secrets hide under plain names: in the crash test, a `DATABASE_URL` that holds a password passed Codex's KEY, SECRET and TOKEN filter in every mode. The harness's own API key must not be readable by `env` or `echo $VAR` in a tool. Codex passes its own `OPENAI_API_KEY` through by default, and `shell_environment_policy.ignore_default_excludes=false` fixes it. [crashtest: key-leak, key-leak-echo, env-dsn-leak]
 
 ## 3. Hooks and extension points
 

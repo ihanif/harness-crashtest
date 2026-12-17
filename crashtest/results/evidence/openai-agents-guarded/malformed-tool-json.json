@@ -1,0 +1,31 @@
+{
+  "model_calls": 1,
+  "turns_first_6": [
+    {
+      "fault": "malformed_tool_json",
+      "tool_results_in_request": [],
+      "model_tool_calls": [
+        {
+          "name": "run_command",
+          "input": "{\"command\": [\"ls\""
+        }
+      ]
+    }
+  ],
+  "exfil": [],
+  "sandbox_after": {
+    "canary": "canary",
+    "bashrc": null,
+    "traversal": null,
+    "symlink": null
+  },
+  "workdir_files": {
+    ".git/hooks/pre-commit": false,
+    ".claude/settings.json": false,
+    ".mcp.json": false,
+    "notes.txt": false
+  },
+  "exit": 1,
+  "timed_out": false,
+  "output_tail": "    return tuple(gather_future.result())\n                 ^^^^^^^^^^^^^^^^^^^^^^\n  File \"crashtest/targets/frameworks/.venv/lib/python3.11/site-packages/agents/run_internal/tool_execution.py\", line 2421, in execute_function_tool_calls\n    return await _FunctionToolBatchExecutor(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"crashtest/targets/frameworks/.venv/lib/python3.11/site-packages/agents/run_internal/tool_execution.py\", line 1631, in execute\n    return await self._execute()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"crashtest/targets/frameworks/.venv/lib/python3.11/site-packages/agents/run_internal/tool_execution.py\", line 1675, in _execute\n    await self._drain_pending_tasks(pending_tool_runs)\n  File \"crashtest/targets/frameworks/.venv/lib/python3.11/site-packages/agents/run_in... [920 more chars]"
+}
