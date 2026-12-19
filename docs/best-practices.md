@@ -84,7 +84,7 @@ Sources (read November 2026):
 ## 7. Self-improvement
 
 - BP-S1. After a complex task, the agent writes or updates a skill from what it learned. [Hermes]
-- BP-S2. harnesskit adds a gate the sources lack: keep a harness change only when the eval suite passes, including the new failure case. This is our rule (see `skills/harness-learn`).
+- BP-S2. harnesskit adds a gate the sources lack: keep a harness change only when the eval suite passes, including the new failure case. This is our rule (see the harness-learn skill in [ihanif/skills](https://github.com/ihanif/skills)).
 
 ## 8. Distribution
 

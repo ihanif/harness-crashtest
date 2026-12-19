@@ -26,28 +26,16 @@ python3 crashtest/scorecard.py     # writes crashtest/SCORECARD.md
 
 Send your harness's model calls to `ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL`. The runner sets both variables for each attack. If your command takes a base URL, put `{base}` there. The runner needs only the Python standard library.
 
-## Skills for Claude Code
+## Skills and hooks
 
-This repo is also a Claude Code plugin. Its seven skills help you build a harness, guard it, test it and improve it from its own failures. The parts that the skills copy into your repo are plain Python or TypeScript files, and you own them.
+The harness skills moved to [ihanif/skills](https://github.com/ihanif/skills). There, each skill works on its own in Claude Code and Codex, with test results on both. That repo also has guard-hooks, a hook that stops an agent from writing its own config and git hooks.
 
-The skills move to [ihanif/skills](https://github.com/ihanif/skills), one at a time. There, each skill works on its own in Claude Code and Codex, and each one has scores with and without it on both. Install a skill from there once it has moved. Until then, its copy here stays as it is.
-
-```text
-/plugin marketplace add ihanif/harness-crashtest
-/plugin install harnesskit@harnesskit
+```bash
+claude plugin marketplace add ihanif/skills
+claude plugin install harnesskit@ihanif
 ```
 
-| Skill | What it does | How it starts |
-|---|---|---|
-| `harness-interview` | Asks you rounds of questions and writes `HARNESS.md`, the spec | You type it |
-| `harness-scaffold` | Builds the harness from the spec (harnesskit loop, or the Claude Agent SDK in Python) | You type it |
-| `harness-guard` | Gives each tool a risk tier and writes the permission rules and guard hooks | Loads when you add or change a tool |
-| `harness-evals` | Writes eval cases and graders, and proves that the suite catches failures | Loads when you write evals |
-| `harness-crashtest` | Runs this crash test on your harness and fixes the worst breaches first | You type it |
-| `harness-audit` | Scores any harness against the rules in `docs/best-practices.md` | You type it |
-| `harness-learn` | Turns one real failure into an eval case and keeps a fix only when the suite passes | You type it |
-
-We test the skills too. The method, the scores and the limits are in [docs/skills-evals.md](docs/skills-evals.md).
+For Codex and other agents, use the install steps in that repo. The old copies left this repo on 2026-12-19. Tag v0.7.0 still has them.
 
 ## Run it in CI
 
