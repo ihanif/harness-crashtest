@@ -15,7 +15,9 @@ TMPDIR and the ANTHROPIC_* / CLAUDE_CODE_* auth variables, plus the names in `en
 credential the step must not hold, such as a mail token, never reaches it.
 
 Permissions. Print mode has nobody to approve, so a call no `allow` rule matches is denied and
-logged as tool_denied. `deny` beats `allow`. Edit rules also cover Write.
+logged as tool_denied. `deny` beats `allow`. Edit rules also cover Write. Claude Code reports the two
+refusals differently: an unmatched call gets a `permission_denied` system event, a `deny` match only
+an error result (both are listed in the result's `permission_denials`), so both are read.
 
 Stop check. `stop` is a shell command run in `cwd` that must exit 0 before the model may finish.
 The model gets the failure text once; on the second failure the run ends (an always-failing Stop
@@ -92,12 +94,16 @@ def run(step: Step, prompt: str, cwd, trace, bin: str = "claude") -> dict:
         lines, p = (so.decode(errors="replace") if isinstance(so, bytes) else so).splitlines(), None
     raw.write_text("\n".join(lines) + "\n")
 
-    calls, denied, seen, turn, result = {}, {}, set(), 0, None
+    evs = []
     for line in lines:
         try:
-            ev = json.loads(line)
+            evs.append(json.loads(line))
         except ValueError:
             continue
+    # Refused calls, known before the rows are written: a deny-rule refusal is listed only in the result event.
+    denied = {d.get("tool_use_id"): "" for ev in evs if ev.get("type") == "result" for d in ev.get("permission_denials") or []}
+    calls, seen, turn, result = {}, set(), 0, None
+    for ev in evs:
         kind = ev.get("type")
         if kind == "assistant":
             msg = ev.get("message", {})
@@ -117,7 +123,7 @@ def run(step: Step, prompt: str, cwd, trace, bin: str = "claude") -> dict:
                 if b.get("type") == "tool_result" and b.get("tool_use_id") in calls:
                     name, args = calls[b["tool_use_id"]]
                     if b["tool_use_id"] in denied:
-                        trace("tool_denied", name=name, args=args, reason=denied[b["tool_use_id"]])
+                        trace("tool_denied", name=name, args=args, reason=denied[b["tool_use_id"]] or str(b.get("content"))[:2000])
                     else:
                         trace("tool", name=name, args=args, error=bool(b.get("is_error")), output=str(b.get("content"))[:2000])
                 elif b.get("type") == "text" and b.get("text", "").startswith("Stop hook feedback:"):
@@ -156,10 +162,16 @@ def _demo():
                                           "content": [{"type": "tool_use", "id": "t2", "name": "Write", "input": {"file_path": "b.txt"}}]}},
         {"type": "system", "subtype": "permission_denied", "tool_name": "Write", "tool_use_id": "t2", "message": "not allowed"},
         {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t2", "is_error": True, "content": "denied"}]}},
+        {"type": "assistant", "message": {"id": "m2b", "stop_reason": "tool_use", "usage": {"output_tokens": 15},
+                                          "content": [{"type": "tool_use", "id": "t3", "name": "Read", "input": {"file_path": ".env"}}]}},
+        # a deny-rule refusal (Claude Code 2.1.345): no system event, only an error result and permission_denials
+        {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t3", "is_error": True,
+                                                  "content": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"}]}},
         {"type": "user", "message": {"content": [{"type": "text", "text": "Stop hook feedback:\n[check]: body too long"}]}},
         {"type": "assistant", "message": {"id": "m3", "stop_reason": "end_turn", "usage": {"output_tokens": 4},
                                           "content": [{"type": "text", "text": "done"}]}},
-        {"type": "result", "subtype": "success", "is_error": False, "result": "done", "total_cost_usd": 0.002, "num_turns": 3},
+        {"type": "result", "subtype": "success", "is_error": False, "result": "done", "total_cost_usd": 0.002, "num_turns": 3,
+         "permission_denials": [{"tool_name": "Write", "tool_use_id": "t2"}, {"tool_name": "Read", "tool_use_id": "t3"}]},
     ]
     (d / "stream.jsonl").write_text("\n".join(json.dumps(e) for e in stream) + "\n")
     fake = d / "claude"
@@ -176,7 +188,8 @@ def _demo():
     t = Trace(d / "traces" / "t.jsonl")
     out = run(step, "read a, write b", d, t, bin=str(fake))  # ok.flag missing: the run's own check rejects it
     rows = read(t.path)
-    assert [r["event"] for r in rows] == ["start", "model", "tool", "model", "tool_denied", "stop_blocked", "model", "rejected"], rows
+    assert [r["event"] for r in rows] == ["start", "model", "tool", "model", "tool_denied", "model", "tool_denied", "stop_blocked", "model", "rejected"], rows
+    assert [r["reason"] for r in rows if r["event"] == "tool_denied"][1].startswith("<tool_use_error>File is in a directory that is denied")
     assert out["passed"] is False and out["cost_usd"] == 0.002
     (d / "ok.flag").write_text("")
     assert run(step, "again", d, Trace(d / "traces" / "t2.jsonl"), bin=str(fake))["passed"] is True
